@@ -61297,9 +61297,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		priority: 0,
 		flags: {protect: 1, mirror: 1},
 		secondary: null,
-		self: {
-			volatileStatus: 'dryspell',
-		},
+					volatileStatus: 'dryspell',
 		onEffectiveness(typeMod, target, type) {
 			if (type === 'Water') return 1;
 		},
@@ -65108,27 +65106,11 @@ export const Moves: {[moveid: string]: MoveData} = {
 					this.add('-fieldstart', 'move: Icy Terrain');
 				}
 			},
-			onTryBoost(boost, target, source, effect) {
-				if (!target.isGrounded() || target.isSemiInvulnerable()) return;
-				if (effect.effectType === 'Move' && effect.infiltrates && !target.isAlly(source)) return;
-				if (source && target !== source) {
-					let showMsg = false;
-					let i: BoostID;
-					for (i in boost) {
-						if (boost[i]! < 0) {
-							delete boost[i];
-							showMsg = true;
-						}
-					}
-					if (showMsg && !(effect as ActiveMove).secondaries) {
-						this.add('-activate', target, 'move: Icy Terrain');
-					}
-				}
-			},
+			
 			onFieldResidualOrder: 27,
 			onFieldResidualSubOrder: 7,
 			onFieldEnd() {
-				this.add('-fieldend', 'move: Frosty Terrain');
+				this.add('-fieldend', 'move: Icy Terrain');
 			},
 		},
 		secondary: null,
@@ -76284,7 +76266,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		boosts: {
 			accuracy: 2,
 		},
-		target: "normal",
+		target: "self",
 		type: "Normal",
 		isNonstandard: "Future",
 	},
@@ -89118,32 +89100,27 @@ export const Moves: {[moveid: string]: MoveData} = {
 		priority: 0,
 		flags: {protect: 1, mirror: 1},
 		secondary: null,
-
+		self: {
 			onHit(source) {
 				for (const side of source.side.foeSidesWithConditions()) {
-					side.addSideCondition('seaoffire');
+					side.addSideCondition('gmaxwildfire');
 				}
 			},
-
+		},
 		condition: {
 			duration: 4,
-			durationCallback(target, source, effect) {
-				if (source?.hasAbility('persistent')) {
-					this.add('-activate', source, 'ability: Persistent', effect);
-					return 6;
-				}
-				return 4;
-			},
 			onSideStart(targetSide) {
-				this.add('-sidestart', targetSide, 'seaoffire');
+				this.add('-sidestart', targetSide, 'G-Max Wildfire');
 			},
-			onResidual(pokemon) {
-				if (!pokemon.hasType('Fire')) this.damage(pokemon.baseMaxhp / 8, pokemon);
+			onResidualOrder: 5,
+			onResidualSubOrder: 1,
+			onResidual(target) {
+				if (!target.hasType('Fire')) this.damage(target.baseMaxhp / 6, target);
 			},
 			onSideResidualOrder: 26,
-			onSideResidualSubOrder: 9,
+			onSideResidualSubOrder: 11,
 			onSideEnd(targetSide) {
-				this.add('-sideend', targetSide, 'seaoffire');
+				this.add('-sideend', targetSide, 'G-Max Wildfire');
 			},
 		},
 		target: "normal",
