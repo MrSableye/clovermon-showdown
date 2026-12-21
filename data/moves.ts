@@ -33068,6 +33068,89 @@ export const Moves: {[moveid: string]: MoveData} = {
 		contestType: "Tough",
 		isNonstandard: "Future",
 	},
+	cinderklaas: {
+		num: 420691001,
+		accuracy: true,
+		basePower: 90,
+		category: "Special",
+		name: "Cinder Klaas",
+		pp: 5,
+		priority: 0,
+		flags: {mirror: 1},
+		sideCondition: 'seaoffire',
+		self: {
+			onHit(source) {
+				for (const side of source.side.foeSidesWithConditions()) {
+					side.addSideCondition('seaoffire');
+				}
+			},
+		},
+		condition: {
+			duration: 4,
+			durationCallback(target, source, effect) {
+				if (source?.hasAbility('persistent')) {
+					this.add('-activate', source, 'ability: Persistent', effect);
+					return 6;
+				}
+				return 4;
+			},
+			onSideStart(targetSide) {
+				this.add('-sidestart', targetSide, 'seaoffire');
+			},
+			onResidual(pokemon) {
+				if (!pokemon.hasType('Fire')) this.damage(pokemon.baseMaxhp / 8, pokemon);
+			},
+			onSideResidualOrder: 26,
+			onSideResidualSubOrder: 9,
+			onSideEnd(targetSide) {
+				this.add('-sideend', targetSide, 'seaoffire');
+			},
+		},
+		secondary: null,
+		target: "allAdjacentFoes",
+		type: "Fire",
+		isNonstandard: "Future",
+		zMove: {boost: {spa: 1}},
+		contestType: "Beautiful",
+	},
+	slaybells: {
+		num: 42069399,
+		accuracy: 100,
+		basePower: 30,
+		category: "Special",
+		name: "Slay Bells",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, sound: 1, mirror: 1, distance: 1, bypasssub: 1},
+		secondary: {
+			chance: 10,
+			volatileStatus: 'perishsong',
+		},
+		target: "any",
+		multihit: 3, 
+		type: "Dark",
+		contestType: "Cool",
+	},
+	santaclaws: {
+		num: 420691225,
+		accuracy: 100,
+		basePower: 90,
+		category: "Physical",
+		name: "Santa Claws",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, sound: 1, mirror: 1, distance: 1},
+		secondary: {
+			chance: 50,
+			boosts: {
+				def: -1,
+			},
+		},
+		critRatio: 2,
+		target: "any",
+		type: "Ice",
+		contestType: "Cool",
+	},
 	summondonkeys: {
 		num: 668286,
 		accuracy: 90,

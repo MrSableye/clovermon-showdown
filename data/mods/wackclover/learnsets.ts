@@ -34794,6 +34794,10 @@ infooverload: ["8L1"],
 	},
 	hailsanta: {
 		learnset: {
+			coalthrow:["8L1",],
+			cinderklaas:["8L1",],
+			santaclaws:["8L1",],
+			slaybells:["8L1",],
 			nastyplot:["8L1",],
 			freezedry:["8L1",],
 			earthquake:["8L1",],
