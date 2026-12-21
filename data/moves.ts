@@ -44737,7 +44737,16 @@ export const Moves: {[moveid: string]: MoveData} = {
 		pp: 10,
 		priority: 0,
 		flags: {contact: 1, protect: 1, reflectable: 1, mirror: 1, sound: 1},
+		onHit(pokemon) {
+			if (pokemon.weighthg > 1) {
+				pokemon.weighthg = Math.max(1, pokemon.weighthg + 1000);
+				this.add('-start', pokemon, '3-Freeze');
+			}
+		},
 		secondary: null,
+		boosts: {
+			spe: -2,
+		},
 		target: "normal",
 		type: "Sound",
 		isNonstandard: "Future",
@@ -89776,6 +89785,34 @@ export const Moves: {[moveid: string]: MoveData} = {
 		pp: 10,
 		priority: 5,
 		flags: {},
+		volatileStatus: 'helpinghand',
+		onTryHit(target) {
+			if (!target.newlySwitched && !this.queue.willMove(target)) return false;
+		},
+		condition: {
+			duration: 1,
+			onStart(target, source) {
+				this.effectState.multiplier = 1.5;
+				this.add('-singleturn', target, 'Stage Helper', '[of] ' + source);
+			},
+			onRestart(target, source) {
+				this.effectState.multiplier *= 1.5;
+				this.add('-singleturn', target, 'Stage Helper', '[of] ' + source);
+			},
+			onBasePowerPriority: 10,
+			onBasePower(basePower) {
+				this.debug('Boosting from Stage Helper: ' + this.effectState.multiplier);
+				return this.chainModify(this.effectState.multiplier);
+			},
+		},
+		onHit(target) {
+			if (this.field.getPseudoWeather('manaverse')) {
+				target.addVolatile('ceremony');
+			} else {
+				
+			}
+		},
+		
 		secondary: null,
 		target: "adjacentAlly",
 		type: "Magic",
@@ -90637,7 +90674,11 @@ export const Moves: {[moveid: string]: MoveData} = {
 		pp: 10,
 		priority: 0,
 		flags: {protect: 1, reflectable: 1, bite: 1},
-		secondary: null,
+		volatileStatus: 'statusguard',
+		heal: [1, 3],
+		onHit(target, source, move) {
+			source.side.addSideCondition('mist');
+		},
 		target: "normal",
 		type: "Normal",
 		isNonstandard: "Future",
@@ -90651,18 +90692,20 @@ export const Moves: {[moveid: string]: MoveData} = {
 		pp: 5,
 		priority: 0,
 		flags: {protect: 1, reflectable: 1, bite: 1, heal: 1},
-		secondary: {
-			chance: 100,
-			onHit(target, source) {
-					this.boost({atk: -1, spa: -1}, source, target);
-				} 
-			
+	
+		onAfterHit(target) {
+			const activeTeam = target.side.activeTeam();
+			const foeActiveTeam = target.side.foe.activeTeam();
+			for (const [i, allyActive] of activeTeam.entries()) {
+				const foeActive = foeActiveTeam[i];
+				this.boost({atk: -1, spa: -1}, foeActive, target);
+			}
 		},
 		onHit(pokemon) {
 			const success = !!this.heal(this.modify(pokemon.maxhp, 0.5));
 			return pokemon.cureStatus() || success;
 		},
-		target: "allySide",
+		target: "allies",
 		type: "Normal",
 		isNonstandard: "Future",
 	},
@@ -92403,6 +92446,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		priority: 3,
 		flags: {},
 		secondary: null,
+		
 		target: "self",
 		type: "Dark",
 		isNonstandard: "Future",
@@ -98497,6 +98541,38 @@ export const Moves: {[moveid: string]: MoveData} = {
 		name: "DemonKingSixthHeaven",
 		pp: 5,
 		priority: 0,
+		pseudoWeather: 'DemonKingSixthHeaven',
+		condition: {
+			duration: 5,
+			durationCallback(target, source, effect) {
+				if (source?.hasItem('blackrock')|| source?.hasAbility(['persistent', 'moreroom', 'builder'])) {
+					return 10;
+				}
+				return 5;
+			},
+			onFieldStart(field, source) {
+				this.add('-fieldstart', 'move: DemonKingSixthHeaven', '[of] ' + source);
+			},
+			onBasePowerPriority: 1,
+			onBasePower(basePower, attacker, defender, move) {
+				if (move.type === 'Chaos') {
+					this.debug('DKSH increase');
+					return this.chainModify([1.5]);
+				}
+			},
+			onResidualOrder: 5,
+			onResidualSubOrder: 1,
+			onResidual(pokemon) {
+				if (pokemon.hasType('Divine') || pokemon.hasType('Fairy')|| pokemon.hasType('Magic')) {
+				pokemon.trySetStatus('brn');
+				this.damage(pokemon.baseMaxhp / 8, pokemon);}
+			},
+			onFieldResidualOrder: 27,
+			onFieldResidualSubOrder: 4,
+			onFieldEnd() {
+				this.add('-fieldend', 'move: DemonKingSixthHeaven');
+			},
+		},
 		flags: {mirror: 1},
 		secondary: null,
 		target: "all",

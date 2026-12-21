@@ -1361,6 +1361,7 @@ export const Items: {[k: string]: ModdedItemData} = {
 		inherit: true,
 		isNonstandard: null,
 	},
+	
 	lopunnite: {
 		inherit: true,
 		isNonstandard: null,
