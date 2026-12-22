@@ -5014,4 +5014,20 @@ export const Moves: { [k: string]: ModdedMoveData } = {
 		inherit: true,
 		isNonstandard: null,
 	},
+	coalthrow: {
+		inherit: true,
+		isNonstandard: null,
+	},
+	slaybells: {
+		inherit: true,
+		isNonstandard: null,
+	},
+	cinderklaas: {
+		inherit: true,
+		isNonstandard: null,
+	},
+	santaclaws: {
+		inherit: true,
+		isNonstandard: null,
+	},
 };

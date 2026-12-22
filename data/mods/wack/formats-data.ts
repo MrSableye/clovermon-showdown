@@ -34,6 +34,16 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
+	charizardmegax: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
+	charizardmegay: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	squirtle: {
 		inherit: true,
 		tier: "LC",
@@ -84,6 +94,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
+	beedrillmega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	pidgey: {
 		inherit: true,
 		tier: "LC",
@@ -95,6 +110,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		isNonstandard: null,
 	},
 	pidgeot: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
+	pidgeotmega: {
 		inherit: true,
 		tier: "UU",
 		isNonstandard: null,
@@ -344,6 +364,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
+	alakazammega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	machop: {
 		inherit: true,
 		tier: "LC",
@@ -417,6 +442,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 	slowbro: {
 		inherit: true,
 		tier: "NFE",
+		isNonstandard: null,
+	},
+	slowbromega: {
+		inherit: true,
+		tier: "UU",
 		isNonstandard: null,
 	},
 	magnemite: {
@@ -599,6 +629,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
+	kangaskhanmega: {
+		inherit: true,
+		tier: "Uber",
+		isNonstandard: null,
+	},
 	horsea: {
 		inherit: true,
 		tier: "LC",
@@ -674,6 +709,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "NFE",
 		isNonstandard: null,
 	},
+	gyaradosmega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	lapras: {
 		inherit: true,
 		tier: "LC",
@@ -732,6 +772,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 	aerodactyl: {
 		inherit: true,
 		tier: "LC",
+		isNonstandard: null,
+	},
+	aerodactylmega: {
+		inherit: true,
+		tier: "UU",
 		isNonstandard: null,
 	},
 	snorlax: {
@@ -944,6 +989,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
+	ampharosmega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	bellossom: {
 		inherit: true,
 		tier: "UU",
@@ -1079,6 +1129,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "NFE",
 		isNonstandard: null,
 	},
+	steelixmega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	snubbull: {
 		inherit: true,
 		tier: "LC",
@@ -1099,6 +1154,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "NFE",
 		isNonstandard: null,
 	},
+	scizormega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	shuckle: {
 		inherit: true,
 		tier: "UU",
@@ -1107,6 +1167,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 	heracross: {
 		inherit: true,
 		tier: "LC",
+		isNonstandard: null,
+	},
+	heracrossmega: {
+		inherit: true,
+		tier: "UU",
 		isNonstandard: null,
 	},
 	sneasel: {
@@ -1182,6 +1247,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 	houndoom: {
 		inherit: true,
 		tier: "NFE",
+		isNonstandard: null,
+	},
+	houndoommega: {
+		inherit: true,
+		tier: "UU",
 		isNonstandard: null,
 	},
 	kingdra: {
@@ -1319,6 +1389,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
+	sceptilemega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	torchic: {
 		inherit: true,
 		tier: "LC",
@@ -1334,6 +1409,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
+	blazikenmega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	mudkip: {
 		inherit: true,
 		tier: "LC",
@@ -1345,6 +1425,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		isNonstandard: null,
 	},
 	swampert: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
+	swampertmega: {
 		inherit: true,
 		tier: "UU",
 		isNonstandard: null,
@@ -1459,6 +1544,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
+	gardevoirmega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	surskit: {
 		inherit: true,
 		tier: "LC",
@@ -1564,6 +1654,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "LC",
 		isNonstandard: null,
 	},
+	mawilemega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	aron: {
 		inherit: true,
 		tier: "LC",
@@ -1594,6 +1689,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "NFE",
 		isNonstandard: null,
 	},
+	medichammega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	electrike: {
 		inherit: true,
 		tier: "LC",
@@ -1602,6 +1702,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 	manectric: {
 		inherit: true,
 		tier: "NFE",
+		isNonstandard: null,
+	},
+	manectricmega: {
+		inherit: true,
+		tier: "UU",
 		isNonstandard: null,
 	},
 	plusle: {
@@ -1649,6 +1754,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "NFE",
 		isNonstandard: null,
 	},
+	sharpedomega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	wailmer: {
 		inherit: true,
 		tier: "LC",
@@ -1667,6 +1777,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 	camerupt: {
 		inherit: true,
 		tier: "NFE",
+		isNonstandard: null,
+	},
+	cameruptmega: {
+		inherit: true,
+		tier: "UU",
 		isNonstandard: null,
 	},
 	torkoal: {
@@ -1722,6 +1837,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 	altaria: {
 		inherit: true,
 		tier: "NFE",
+		isNonstandard: null,
+	},
+	altariamega: {
+		inherit: true,
+		tier: "UU",
 		isNonstandard: null,
 	},
 	zangoose: {
@@ -1829,6 +1949,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "NFE",
 		isNonstandard: null,
 	},
+	banettemega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	duskull: {
 		inherit: true,
 		tier: "LC",
@@ -1854,6 +1979,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "LC",
 		isNonstandard: null,
 	},
+	absolmega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	wynaut: {
 		inherit: true,
 		tier: "LC",
@@ -1867,6 +1997,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 	glalie: {
 		inherit: true,
 		tier: "NFE",
+		isNonstandard: null,
+	},
+	glaliemega: {
+		inherit: true,
+		tier: "UU",
 		isNonstandard: null,
 	},
 	spheal: {
@@ -1939,6 +2074,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
+	metagrossmega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	regirock: {
 		inherit: true,
 		tier: "UU",
@@ -1959,7 +2099,17 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "NFE",
 		isNonstandard: null,
 	},
+	latiasmega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	latios: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
+	latiosmega: {
 		inherit: true,
 		tier: "UU",
 		isNonstandard: null,
@@ -2209,6 +2359,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "NFE",
 		isNonstandard: null,
 	},
+	lopunnymega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	mismagius: {
 		inherit: true,
 		tier: "NFE",
@@ -2294,6 +2449,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
+	garchompmega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	munchlax: {
 		inherit: true,
 		tier: "LC",
@@ -2367,6 +2527,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 	abomasnow: {
 		inherit: true,
 		tier: "NFE",
+		isNonstandard: null,
+	},
+	abomasnowmega: {
+		inherit: true,
+		tier: "UU",
 		isNonstandard: null,
 	},
 	weavile: {
@@ -2445,6 +2610,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		isNonstandard: null,
 	},
 	gallade: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
+	gallademega: {
 		inherit: true,
 		tier: "UU",
 		isNonstandard: null,
@@ -3705,6 +3875,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
+	dianciemega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	hoopa: {
 		inherit: true,
 		tier: "UU",
@@ -4750,7 +4925,11 @@ export const FormatsData: { [k: string]: ModdedSpeciesFormatsData } = {
 		tier: "UU",
 		isNonstandard: null,
 	},
-	
+	crucibellemega: {
+		inherit: true,
+		tier: "UU",
+		isNonstandard: null,
+	},
 	pluffle: {
 		inherit: true,
 		tier: "LC",

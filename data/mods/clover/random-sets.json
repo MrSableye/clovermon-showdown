@@ -4813,6 +4813,7 @@
 				"Degeneration X",
 				"Darkies get the best",
 				"Dark Supremacy",
+				"Big Gulp",
 				"Fontaba"
 		 ],
 		 "sets":[
@@ -4832,6 +4833,23 @@
 						"return"
 					 ],
 					 "level":84
+				},
+				{
+					 "abilities":[
+							"boardpowerd"
+					 ],
+					 "items":[
+							"leftovers"
+					 ],
+					 "moves":[
+							"spitup",
+							"swallow",
+							"checkem"
+					 ],
+					 "lockedMoves":[
+						"stockpile"
+					 ],
+					 "level":88
 				}
 		 ]
 	},

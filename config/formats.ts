@@ -963,7 +963,7 @@ export const Formats: FormatList = [
 			'Freeze Clause Mod',
 		],
 		banlist: [
-			'OU', 'UUBL', 'Arena Trap', 'Moody', 'Sand Veil', 'Snow Cloak', 'Computer Bug', 'Baton Pass', 'Gods Endurance', 'Shadow Tag', 'Wonder Guard', 'Wacky',
+			'OU', 'UUBL', 'Arena Trap', 'Moody', 'Computer Bug', 'Baton Pass', 'Gods Endurance', 'Shadow Tag', 'Wonder Guard', 'Wacky',
 			'Abyssal Hell Drag', 'Twindeath', 'Desecrations', 'Extreme Evoboost', 'Pillow Pile', 'Adaptive Body', 'Divine Protection', 'Hot Coals',
 			'Cryaa', 'aaryC', 'Drizzle', 'Drought', 'Snow Warning', 'Sand Stream', 'Shadow Call', 'Acid Cloudburst', 'Thunderstorm', 'Freezing Kiss',
 			'Corrupt Orb', 'Border Wall', 'Ultra Cloak', 'Ultra Scarf', 'Pitch Sludge', 'Apex Orb', 'Antiplebshield', 'GODSORB', 'Sans Hoodie',
@@ -976,7 +976,7 @@ export const Formats: FormatList = [
 			'Shrink Wrap', 'MeditativeSensitivity','TristarAmoreMio', 'Tail Bite', 'Honor Bind', 'Restrict Beam', 'Shell Smash', 'Boison Berry', 'Celebrate', 
 			'Buzzy Buzz', 'Sizzly Slide', 'Boots of Blinding Speed', 'Sheriff Badge', 'Cosmic Law', 'Undying Spear', 'Eviocicle', 'Eviolate', 'Rule Breaker', 
 			'Abruption + Magma Armor', 'Cold Snap', 'Abyss Nova', 'Acid Trap', 'Pester', 'Secret Ingredient + Vanilluxe', 'Gorgon Eye', 'Shatter Body', 'Pursuit Tackle',
-			'Heaven Power', 'Perdition', 'Geomancy', 'Optimization', 'Preach', 
+			'Heaven Power', 'Perdition', 'Geomancy', 'Optimization', 'Preach' , 'Spore', 'Invoke Deity', 
 		],
 	},
 	

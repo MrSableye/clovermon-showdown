@@ -10156,6 +10156,22 @@ export const MovesText: {[k: string]: MoveText} = {
 		name: "Meowsa",
 		desc: "Uses Assist after the move hits.",
 	},
+	cinderklaas: {
+		name: "Cinder Klaas",
+		desc: "Starts a Sea of Fire ont he opponent's side.",
+	},
+	santaclaws: {
+		name: "Santa Claws",
+		desc: "Critical Hits land more easily. 50% chance to lower the opponent's def.",
+	},
+	slaybells: {
+		name: "Slay Bells",
+		desc: "Hits 3 times. Each hit has a 10% chance to inflict Perish Song.",
+	},
+	summondonkeys: {
+		name: "Summon Donkeys",
+		desc: "Hits 2-5 times. Uses opponent's def stat instead of spd stat.",
+	},
 	onionpeel: {
 		name: "Onion Peel",
 		desc: "Super effective against Food.",

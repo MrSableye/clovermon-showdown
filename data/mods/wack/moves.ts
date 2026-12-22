@@ -1008,6 +1008,15 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	cosmicpower: {	// TODO: Add +1 speed boost during Starfield
 		inherit: true,
 		type: "Cosmic",
+		onHit(target) {
+			if (this.field.getPseudoWeather('starfield')) {
+				this.boost({
+					spe: 1,
+				});
+			} else {
+				
+			}
+		},
 		isNonstandard: null,
 	},
 	craftyshield: {
@@ -1900,6 +1909,38 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 		type: "Cosmic",
 		flags: {snatch: 1, heal: 1, dance: 1, moon: 1},
+		onTryHit(source) {
+			if (!this.canSwitch(source.side)) {
+				this.attrLastMove('[still]');
+				this.add('-fail', source);
+				return this.NOT_FAIL;
+			}
+		},
+		selfdestruct: "ifHit",
+		slotCondition: 'lunardance',
+		condition: {
+			onSwap(target) {
+				if (
+					!target.fainted && (
+						target.hp < target.maxhp ||
+						target.status ||
+						target.moveSlots.some(moveSlot => moveSlot.pp < moveSlot.maxpp)
+					)
+				) {
+
+					
+					if (this.field.getPseudoWeather('starfield')) {
+				this.boost({def: 1, spd: 1, spe:1}, target);}
+					target.heal(target.maxhp);
+					target.clearStatus();
+					for (const moveSlot of target.moveSlots) {
+						moveSlot.pp = moveSlot.maxpp;
+					}
+					this.add('-heal', target, target.getHealth, '[from] move: Lunar Dance');
+					target.side.removeSlotCondition(target, 'lunardance');
+				}
+			},
+		},
 		isNonstandard: null,
 	},
 	lunge: {
@@ -4736,6 +4777,28 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	},
 	healingwish: {
 		inherit: true,
+		onTryHit(source) {
+			if (!this.canSwitch(source.side)) {
+				this.attrLastMove('[still]');
+				this.add('-fail', source);
+				return this.NOT_FAIL;
+			}
+		},
+		selfdestruct: "ifHit",
+		slotCondition: 'healingwish',
+		condition: {
+			onSwap(target) {
+				if (!target.fainted && (target.hp < target.maxhp || target.status)) {
+					target.heal(target.maxhp);
+					target.clearStatus();
+					this.add('-heal', target, target.getHealth, '[from] move: Healing Wish');
+					
+					if (this.field.getPseudoWeather('starfield')) {
+				this.boost({def: 1, spd: 1}, target);}
+					target.side.removeSlotCondition(target, 'healingwish');
+				}
+			},
+		},
 		isNonstandard: null,
 	},
 	heatcrash: {

@@ -33068,6 +33068,89 @@ export const Moves: {[moveid: string]: MoveData} = {
 		contestType: "Tough",
 		isNonstandard: "Future",
 	},
+	cinderklaas: {
+		num: 420691001,
+		accuracy: true,
+		basePower: 90,
+		category: "Special",
+		name: "Cinder Klaas",
+		pp: 5,
+		priority: 0,
+		flags: {mirror: 1},
+		sideCondition: 'seaoffire',
+		self: {
+			onHit(source) {
+				for (const side of source.side.foeSidesWithConditions()) {
+					side.addSideCondition('seaoffire');
+				}
+			},
+		},
+		condition: {
+			duration: 4,
+			durationCallback(target, source, effect) {
+				if (source?.hasAbility('persistent')) {
+					this.add('-activate', source, 'ability: Persistent', effect);
+					return 6;
+				}
+				return 4;
+			},
+			onSideStart(targetSide) {
+				this.add('-sidestart', targetSide, 'seaoffire');
+			},
+			onResidual(pokemon) {
+				if (!pokemon.hasType('Fire')) this.damage(pokemon.baseMaxhp / 8, pokemon);
+			},
+			onSideResidualOrder: 26,
+			onSideResidualSubOrder: 9,
+			onSideEnd(targetSide) {
+				this.add('-sideend', targetSide, 'seaoffire');
+			},
+		},
+		secondary: null,
+		target: "allAdjacentFoes",
+		type: "Fire",
+		isNonstandard: "Future",
+		zMove: {boost: {spa: 1}},
+		contestType: "Beautiful",
+	},
+	slaybells: {
+		num: 42069399,
+		accuracy: 100,
+		basePower: 30,
+		category: "Special",
+		name: "Slay Bells",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, sound: 1, mirror: 1, distance: 1, bypasssub: 1},
+		secondary: {
+			chance: 10,
+			volatileStatus: 'perishsong',
+		},
+		target: "any",
+		multihit: 3, 
+		type: "Dark",
+		contestType: "Cool",
+	},
+	santaclaws: {
+		num: 420691225,
+		accuracy: 100,
+		basePower: 90,
+		category: "Physical",
+		name: "Santa Claws",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, sound: 1, mirror: 1, distance: 1},
+		secondary: {
+			chance: 50,
+			boosts: {
+				def: -1,
+			},
+		},
+		critRatio: 2,
+		target: "any",
+		type: "Ice",
+		contestType: "Cool",
+	},
 	summondonkeys: {
 		num: 668286,
 		accuracy: 90,
@@ -44737,7 +44820,16 @@ export const Moves: {[moveid: string]: MoveData} = {
 		pp: 10,
 		priority: 0,
 		flags: {contact: 1, protect: 1, reflectable: 1, mirror: 1, sound: 1},
+		onHit(pokemon) {
+			if (pokemon.weighthg > 1) {
+				pokemon.weighthg = Math.max(1, pokemon.weighthg + 1000);
+				this.add('-start', pokemon, '3-Freeze');
+			}
+		},
 		secondary: null,
+		boosts: {
+			spe: -2,
+		},
 		target: "normal",
 		type: "Sound",
 		isNonstandard: "Future",
@@ -61297,9 +61389,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		priority: 0,
 		flags: {protect: 1, mirror: 1},
 		secondary: null,
-		self: {
-			volatileStatus: 'dryspell',
-		},
+					volatileStatus: 'dryspell',
 		onEffectiveness(typeMod, target, type) {
 			if (type === 'Water') return 1;
 		},
@@ -65108,27 +65198,11 @@ export const Moves: {[moveid: string]: MoveData} = {
 					this.add('-fieldstart', 'move: Icy Terrain');
 				}
 			},
-			onTryBoost(boost, target, source, effect) {
-				if (!target.isGrounded() || target.isSemiInvulnerable()) return;
-				if (effect.effectType === 'Move' && effect.infiltrates && !target.isAlly(source)) return;
-				if (source && target !== source) {
-					let showMsg = false;
-					let i: BoostID;
-					for (i in boost) {
-						if (boost[i]! < 0) {
-							delete boost[i];
-							showMsg = true;
-						}
-					}
-					if (showMsg && !(effect as ActiveMove).secondaries) {
-						this.add('-activate', target, 'move: Icy Terrain');
-					}
-				}
-			},
+			
 			onFieldResidualOrder: 27,
 			onFieldResidualSubOrder: 7,
 			onFieldEnd() {
-				this.add('-fieldend', 'move: Frosty Terrain');
+				this.add('-fieldend', 'move: Icy Terrain');
 			},
 		},
 		secondary: null,
@@ -76284,7 +76358,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		boosts: {
 			accuracy: 2,
 		},
-		target: "normal",
+		target: "self",
 		type: "Normal",
 		isNonstandard: "Future",
 	},
@@ -89118,32 +89192,27 @@ export const Moves: {[moveid: string]: MoveData} = {
 		priority: 0,
 		flags: {protect: 1, mirror: 1},
 		secondary: null,
-
+		self: {
 			onHit(source) {
 				for (const side of source.side.foeSidesWithConditions()) {
-					side.addSideCondition('seaoffire');
+					side.addSideCondition('gmaxwildfire');
 				}
 			},
-
+		},
 		condition: {
 			duration: 4,
-			durationCallback(target, source, effect) {
-				if (source?.hasAbility('persistent')) {
-					this.add('-activate', source, 'ability: Persistent', effect);
-					return 6;
-				}
-				return 4;
-			},
 			onSideStart(targetSide) {
-				this.add('-sidestart', targetSide, 'seaoffire');
+				this.add('-sidestart', targetSide, 'G-Max Wildfire');
 			},
-			onResidual(pokemon) {
-				if (!pokemon.hasType('Fire')) this.damage(pokemon.baseMaxhp / 8, pokemon);
+			onResidualOrder: 5,
+			onResidualSubOrder: 1,
+			onResidual(target) {
+				if (!target.hasType('Fire')) this.damage(target.baseMaxhp / 6, target);
 			},
 			onSideResidualOrder: 26,
-			onSideResidualSubOrder: 9,
+			onSideResidualSubOrder: 11,
 			onSideEnd(targetSide) {
-				this.add('-sideend', targetSide, 'seaoffire');
+				this.add('-sideend', targetSide, 'G-Max Wildfire');
 			},
 		},
 		target: "normal",
@@ -89799,6 +89868,34 @@ export const Moves: {[moveid: string]: MoveData} = {
 		pp: 10,
 		priority: 5,
 		flags: {},
+		volatileStatus: 'helpinghand',
+		onTryHit(target) {
+			if (!target.newlySwitched && !this.queue.willMove(target)) return false;
+		},
+		condition: {
+			duration: 1,
+			onStart(target, source) {
+				this.effectState.multiplier = 1.5;
+				this.add('-singleturn', target, 'Stage Helper', '[of] ' + source);
+			},
+			onRestart(target, source) {
+				this.effectState.multiplier *= 1.5;
+				this.add('-singleturn', target, 'Stage Helper', '[of] ' + source);
+			},
+			onBasePowerPriority: 10,
+			onBasePower(basePower) {
+				this.debug('Boosting from Stage Helper: ' + this.effectState.multiplier);
+				return this.chainModify(this.effectState.multiplier);
+			},
+		},
+		onHit(target) {
+			if (this.field.getPseudoWeather('manaverse')) {
+				target.addVolatile('ceremony');
+			} else {
+				
+			}
+		},
+		
 		secondary: null,
 		target: "adjacentAlly",
 		type: "Magic",
@@ -90660,7 +90757,11 @@ export const Moves: {[moveid: string]: MoveData} = {
 		pp: 10,
 		priority: 0,
 		flags: {protect: 1, reflectable: 1, bite: 1},
-		secondary: null,
+		volatileStatus: 'statusguard',
+		heal: [1, 3],
+		onHit(target, source, move) {
+			source.side.addSideCondition('mist');
+		},
 		target: "normal",
 		type: "Normal",
 		isNonstandard: "Future",
@@ -90674,18 +90775,20 @@ export const Moves: {[moveid: string]: MoveData} = {
 		pp: 5,
 		priority: 0,
 		flags: {protect: 1, reflectable: 1, bite: 1, heal: 1},
-		secondary: {
-			chance: 100,
-			onHit(target, source) {
-					this.boost({atk: -1, spa: -1}, source, target);
-				} 
-			
+	
+		onAfterHit(target) {
+			const activeTeam = target.side.activeTeam();
+			const foeActiveTeam = target.side.foe.activeTeam();
+			for (const [i, allyActive] of activeTeam.entries()) {
+				const foeActive = foeActiveTeam[i];
+				this.boost({atk: -1, spa: -1}, foeActive, target);
+			}
 		},
 		onHit(pokemon) {
 			const success = !!this.heal(this.modify(pokemon.maxhp, 0.5));
 			return pokemon.cureStatus() || success;
 		},
-		target: "allySide",
+		target: "allies",
 		type: "Normal",
 		isNonstandard: "Future",
 	},
@@ -92426,6 +92529,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		priority: 3,
 		flags: {},
 		secondary: null,
+		
 		target: "self",
 		type: "Dark",
 		isNonstandard: "Future",
@@ -98520,6 +98624,38 @@ export const Moves: {[moveid: string]: MoveData} = {
 		name: "DemonKingSixthHeaven",
 		pp: 5,
 		priority: 0,
+		pseudoWeather: 'DemonKingSixthHeaven',
+		condition: {
+			duration: 5,
+			durationCallback(target, source, effect) {
+				if (source?.hasItem('blackrock')|| source?.hasAbility(['persistent', 'moreroom', 'builder'])) {
+					return 10;
+				}
+				return 5;
+			},
+			onFieldStart(field, source) {
+				this.add('-fieldstart', 'move: DemonKingSixthHeaven', '[of] ' + source);
+			},
+			onBasePowerPriority: 1,
+			onBasePower(basePower, attacker, defender, move) {
+				if (move.type === 'Chaos') {
+					this.debug('DKSH increase');
+					return this.chainModify([1.5]);
+				}
+			},
+			onResidualOrder: 5,
+			onResidualSubOrder: 1,
+			onResidual(pokemon) {
+				if (pokemon.hasType('Divine') || pokemon.hasType('Fairy')|| pokemon.hasType('Magic')) {
+				pokemon.trySetStatus('brn');
+				this.damage(pokemon.baseMaxhp / 8, pokemon);}
+			},
+			onFieldResidualOrder: 27,
+			onFieldResidualSubOrder: 4,
+			onFieldEnd() {
+				this.add('-fieldend', 'move: DemonKingSixthHeaven');
+			},
+		},
 		flags: {mirror: 1},
 		secondary: null,
 		target: "all",

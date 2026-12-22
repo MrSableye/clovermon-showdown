@@ -1563,6 +1563,10 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		abilities: {0: "Technician", 1: "Snow Rush"},
 	},
+	abomasnowmega: {
+		inherit: true,
+		abilities: {0: "Snow Rush"},
+	},
 	lickilicky: {
 		inherit: true,
 		types: ["Normal", "Food"],
